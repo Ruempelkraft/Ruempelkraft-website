@@ -19,10 +19,10 @@ export default function RuempelkraftWebsite() {
     <div className="min-h-screen overflow-x-hidden bg-black text-white">
 
       <header className="border-b border-zinc-800 bg-black">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 md:px-6">
 
           <a href="/">
-            <h1 className="text-2xl font-black text-yellow-400">
+            <h1 className="text-lg font-black text-yellow-400 md:text-2xl">
               RümpelKraft
             </h1>
             <p className="text-sm text-zinc-400">
@@ -42,7 +42,7 @@ export default function RuempelkraftWebsite() {
 
       <section className="bg-gradient-to-br from-black via-zinc-900 to-black">
 
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-24 lg:grid-cols-2 lg:items-center">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 px-6 py-12 md:gap-12 md:py-24 lg:grid-cols-2 lg:items-center">
 
           <div>
 
@@ -50,9 +50,9 @@ export default function RuempelkraftWebsite() {
               Schnell • Zuverlässig • Professionell
             </div>
 
-            <h2 className="text-5xl font-black leading-tight md:text-6xl">
+            <h2 className="text-[clamp(24px,8vw,48px)] font-black leading-tight md:text-6xl">
               RümpelKraft
-              <span className="block text-yellow-400">
+              <span className="block whitespace-nowrap text-yellow-400">
                 Wir Packen An
               </span>
             </h2>
@@ -82,11 +82,11 @@ export default function RuempelkraftWebsite() {
             </div>
           </div>
 
-          <div className="flex items-center justify-center">
+          <div className="flex w-full min-w-0 items-center justify-center">
             <img
               src={logo}
               alt="RümpelKraft Logo"
-              className="max-h-[500px] rounded-[32px] bg-black p-4 object-contain shadow-[0_0_60px_rgba(250,204,21,0.5)]"
+              className="mx-auto block h-auto w-full max-w-[500px] rounded-[32px] bg-black p-4 object-contain shadow-[0_0_60px_rgba(250,204,21,0.5)]"
             />
           </div>
 
@@ -104,7 +104,7 @@ export default function RuempelkraftWebsite() {
             Unsere Leistungen
           </p>
 
-          <h3 className="mt-3 text-4xl font-black">
+          <h3 className="mt-3 whitespace-nowrap text-[clamp(18px,6.5vw,36px)] font-black md:text-4xl">
             Alles aus einer Hand
           </h3>
 
@@ -209,7 +209,7 @@ export default function RuempelkraftWebsite() {
         className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-full bg-green-500 px-5 py-4 text-white shadow-2xl transition hover:scale-105 hover:bg-green-600"
       >
         <span className="text-2xl">💬</span>
-        <span className="font-semibold">WhatsApp</span>
+        <span className="hidden font-semibold md:inline">WhatsApp</span>
       </a>
 
     </div>
