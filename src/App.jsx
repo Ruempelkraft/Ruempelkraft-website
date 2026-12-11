@@ -46,7 +46,7 @@ export default function RuempelkraftWebsite() {
 
           <div>
 
-            <div className="mb-6 inline-flex rounded-full border border-yellow-400/30 bg-yellow-400/10 px-4 py-2 text-sm font-medium text-yellow-400">
+            <div className="mb-6 inline-flex whitespace-nowrap rounded-full border border-yellow-400/30 bg-yellow-400/10 px-3 py-2 text-[clamp(9px,3.2vw,14px)] font-medium text-yellow-400 md:px-4 md:text-sm">
               Schnell • Zuverlässig • Professionell
             </div>
 
