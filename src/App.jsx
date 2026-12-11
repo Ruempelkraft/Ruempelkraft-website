@@ -1,38 +1,34 @@
-import logo from './logo.png'
+
+import logo from './logo.png';
+import { services } from './services';
+import ServicePage from './ServicePage';
 
 export default function RuempelkraftWebsite() {
-  const services = [
-    {
-      title: 'Entrümpelung',
-      text: 'Schnelle und saubere Entrümpelungen von Wohnungen, Häusern, Kellern und Büros.',
-    },
-    {
-      title: 'Haushaltsauflösungen',
-      text: 'Professionelle Unterstützung bei kompletten Haushaltsauflösungen.',
-    },
-    {
-      title: 'Firmenräumungen',
-      text: 'Effiziente Räumungen von Geschäftslokalen und Büros.',
-    },
-    {
-      title: 'Abriss',
-      text: 'Kleinere Abriss arbeiten im gesetzlichen Rahmen stehen auch am Plan.',
-    },
-  ];
+
+  const path = window.location.pathname.replace(/\/+$/, '');
+
+  const selectedService = services.find(
+    (service) => path === '/leistungen/' + service.id
+  );
+
+  if (selectedService) {
+    return <ServicePage service={selectedService} />;
+  }
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-black text-white">
+
       <header className="border-b border-zinc-800 bg-black">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <div>
+
+          <a href="/">
             <h1 className="text-2xl font-black text-yellow-400">
               RümpelKraft
             </h1>
-
             <p className="text-sm text-zinc-400">
               ruempelkraft.at
             </p>
-          </div>
+          </a>
 
           <a
             href="mailto:info@ruempelkraft.at?subject=Angebot%20anfragen"
@@ -40,30 +36,35 @@ export default function RuempelkraftWebsite() {
           >
             Angebot anfragen
           </a>
+
         </div>
       </header>
 
       <section className="bg-gradient-to-br from-black via-zinc-900 to-black">
+
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-24 lg:grid-cols-2 lg:items-center">
-          
+
           <div>
+
             <div className="mb-6 inline-flex rounded-full border border-yellow-400/30 bg-yellow-400/10 px-4 py-2 text-sm font-medium text-yellow-400">
               Schnell • Zuverlässig • Professionell
             </div>
 
             <h2 className="text-5xl font-black leading-tight md:text-6xl">
-              Entrümpelung mit
-              <span className="text-yellow-400">
-                {' '}Kraft & Vertrauen
+              RümpelKraft
+              <span className="block text-yellow-400">
+                Wir Packen An
               </span>
             </h2>
 
             <p className="mt-6 max-w-xl text-lg text-zinc-400">
-              Wir unterstützen Privatpersonen und Unternehmen bei
-              Entrümpelungen, Haushaltsauflösungen und Räumungen.
+              Ihr zuverlässiger Partner für Entrümpelungen,
+              Kleintransporte, Montagearbeiten, Hausbetreuung,
+              Gartenservice und Winterdienst in Graz und Umgebung.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
+
               <a
                 href="#kontakt"
                 className="rounded-2xl bg-yellow-400 px-6 py-4 font-bold text-black shadow-[0_0_25px_rgba(250,204,21,0.9)] transition hover:scale-105"
@@ -77,6 +78,7 @@ export default function RuempelkraftWebsite() {
               >
                 Jetzt anrufen
               </a>
+
             </div>
           </div>
 
@@ -91,8 +93,13 @@ export default function RuempelkraftWebsite() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-24">
+      <section
+        id="leistungen"
+        className="mx-auto max-w-7xl scroll-mt-8 px-6 py-24"
+      >
+
         <div className="max-w-2xl">
+
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-yellow-400">
             Unsere Leistungen
           </p>
@@ -100,84 +107,100 @@ export default function RuempelkraftWebsite() {
           <h3 className="mt-3 text-4xl font-black">
             Alles aus einer Hand
           </h3>
+
+          <p className="mt-4 text-zinc-400">
+            Entdecken Sie unsere vielseitigen Dienstleistungen.
+          </p>
+
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+
           {services.map((service) => (
-            <div
-              key={service.title}
-              className="rounded-3xl border border-zinc-800 bg-zinc-900 p-8 transition hover:border-yellow-400 hover:shadow-[0_0_30px_rgba(250,204,21,0.2)]"
+
+            <a
+              key={service.id}
+              href={'/leistungen/' + service.id}
+              className="group flex flex-col rounded-3xl border border-zinc-800 bg-zinc-900 p-8 transition hover:-translate-y-1 hover:border-yellow-400 hover:shadow-[0_0_30px_rgba(250,204,21,0.3)]"
             >
-              <h4 className="text-xl font-bold text-yellow-400">
+
+              <div className="mb-5 text-5xl">
+                {service.icon}
+              </div>
+
+              <h4 className="text-2xl font-bold text-yellow-400">
                 {service.title}
               </h4>
 
-              <p className="mt-3 text-zinc-400">
+              <p className="mb-8 mt-3 text-zinc-400">
                 {service.text}
               </p>
-            </div>
+
+              <span className="mt-auto rounded-xl bg-yellow-400 px-5 py-3 text-center font-bold text-black transition group-hover:bg-yellow-300">
+                Mehr erfahren →
+              </span>
+
+            </a>
+
           ))}
+
         </div>
       </section>
 
-<section
-  id="kontakt"
-  className="border-t border-zinc-800 bg-black py-24"
->
-  <div className="mx-auto max-w-5xl px-6 text-center">
-    <h3 className="text-5xl font-black text-yellow-300">
-      Jetzt kostenlos anfragen
-    </h3>
-
-    <div className="mt-10 grid gap-4 md:grid-cols-3">
-
-      {/* TELEFON */}
-      <a
-        href="tel:+436641666474"
-        className="rounded-3xl border border-zinc-800 bg-zinc-900 p-6 transition hover:border-yellow-300 hover:scale-105"
+      <section
+        id="kontakt"
+        className="border-t border-zinc-800 bg-black py-24"
       >
-        <p className="text-sm uppercase text-zinc-400">
-          Telefon
-        </p>
 
-        <p className="mt-3 text-2xl font-bold text-yellow-300">
-          +43 664 1666474
-        </p>
-      </a>
+        <div className="mx-auto max-w-5xl px-6 text-center">
 
-      {/* EMAIL */}
-      <a
-        href="mailto:info@ruempelkraft.at"
-        className="rounded-3xl border border-zinc-800 bg-zinc-900 p-6 transition hover:border-yellow-300 hover:scale-105"
-      >
-        <p className="text-sm uppercase text-zinc-400">
-          E-Mail
-        </p>
+          <h3 className="text-5xl font-black text-yellow-300">
+            Jetzt kostenlos anfragen
+          </h3>
 
-        <p className="mt-3 text-2xl font-bold text-yellow-300 break-all">
-          info@ruempelkraft.at
-        </p>
-      </a>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
 
-      {/* STANDORT */}
-      <a
-        href="https://maps.google.com/?q=Graz"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="rounded-3xl border border-zinc-800 bg-zinc-900 p-6 transition hover:border-yellow-300 hover:scale-105"
-      >
-        <p className="text-sm uppercase text-zinc-400">
-          Standort
-        </p>
+            <a
+              href="tel:+436641666474"
+              className="rounded-3xl border border-zinc-800 bg-zinc-900 p-6 transition hover:scale-105 hover:border-yellow-300"
+            >
+              <p className="text-sm uppercase text-zinc-400">
+                Telefon
+              </p>
+              <p className="mt-3 text-2xl font-bold text-yellow-300">
+                +43 664 1666474
+              </p>
+            </a>
 
-        <p className="mt-3 text-2xl font-bold text-yellow-300">
-          Graz & Umgebung
-        </p>
-      </a>
+            <a
+              href="mailto:info@ruempelkraft.at"
+              className="rounded-3xl border border-zinc-800 bg-zinc-900 p-6 transition hover:scale-105 hover:border-yellow-300"
+            >
+              <p className="text-sm uppercase text-zinc-400">
+                E-Mail
+              </p>
+              <p className="mt-3 break-all text-2xl font-bold text-yellow-300">
+                info@ruempelkraft.at
+              </p>
+            </a>
 
-    </div>
-  </div>
-</section>
+            <a
+              href="https://maps.google.com/?q=Graz"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-3xl border border-zinc-800 bg-zinc-900 p-6 transition hover:scale-105 hover:border-yellow-300"
+            >
+              <p className="text-sm uppercase text-zinc-400">
+                Standort
+              </p>
+              <p className="mt-3 text-2xl font-bold text-yellow-300">
+                Graz & Umgebung
+              </p>
+            </a>
+
+          </div>
+        </div>
+      </section>
 
       <a
         href="https://wa.me/436641666474"
@@ -188,6 +211,7 @@ export default function RuempelkraftWebsite() {
         <span className="text-2xl">💬</span>
         <span className="font-semibold">WhatsApp</span>
       </a>
+
     </div>
   );
 }
